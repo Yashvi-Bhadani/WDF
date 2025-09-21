@@ -1,0 +1,88 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    background: #f4f8fb;
+    color: #333;
+}
+.heading{
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   align-items: center;
+}
+.company-heading{
+    font-size: 2rem;
+    width: 100%;
+    color: white;
+    text-align: center;
+    background-color: #004080;
+    margin-bottom: 0.5rem;
+}
+.heading-faq {
+    font-size: 1.5rem;
+    color: #004080;
+    margin-top: 0.5rem;
+    text-align: center;
+}
+h1 {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: #004080;
+}
+
+.question {
+    max-width: 800px;
+    margin: 1rem auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    padding: 1.5rem 2rem;
+    transition: transform 0.3s ease;
+}
+
+.question:hover {
+    transform: scale(1.02);
+}
+
+.bold {
+    font-weight: 600;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: #004080;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+ 
+.bold::after {
+     content: '▼';
+    font-size: 1.5rem;
+    transition: transform 0.3s ease;
+}
+
+.question.open .bold::after {
+    content: '▲';
+    transform: rotate(180deg);
+}
+
+.ans {
+    display: none;
+    margin-top: 1rem;
+    line-height: 1.6;
+    color: #555;
+}
+
+.question.open .ans {
+    display: block;
+}
+
+@media (max-width: 600px) {
+    .question {
+        margin: 1rem;
+        padding: 1rem;
+    }
+
+    .bold {
+        font-size: 1rem;
+    }
+}

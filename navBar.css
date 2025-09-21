@@ -1,0 +1,118 @@
+.topnav {
+    position: sticky;
+    top: 0;
+    z-index: 10;;
+    display: flex;
+    height: 60px;
+    flex-direction: row;
+    justify-content: left;
+    width: 40%;
+    align-items: center;
+    width: 100%;
+    overflow: hidden;
+     padding-top: 1px;
+     /* background: linear-gradient(90deg, rgb(13, 50, 77) 0%, #2563eb 100%); */
+    background: rgb(243, 235, 235);
+ 
+
+}
+
+.topnav a {
+  /* background-color: #272B26; */
+ background: linear-gradient(160deg, rgb(3, 79, 133) 0%, #aaaaaf 100%);
+     font-size: 15px;
+    font-weight: bold;
+    text-decoration: none;
+    display: flex;
+  border: 3px solid rgb(243, 235, 235);
+  border-radius: 5px;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    height: 100%;
+    width: 30%;
+}
+
+.topnav a.active {
+  background-color: #1704aa;
+  color: white;
+}
+
+.topnav .icon{
+    display: none;
+}
+.topnav a:hover {
+    background-color: brown;
+}
+
+@media (max-width: 1060px) {
+    .topnav {
+        flex-direction: column;
+        height: auto;
+        padding: 10px 0;
+    }
+    a {
+        width: 100%;
+        font-size: 16px;
+        padding: 14px 0;
+        border-bottom: 1px solid #222;
+    }
+   .topnav a:last-child {
+        border-bottom: none;
+    }
+}
+@media screen and (max-width: 1000px) {
+  
+  .topnav {
+    flex-direction: column;
+    align-items: flex-start;
+    background-color: black;
+  }
+  .fa{
+    padding-left: 30px;
+  }
+
+  .topnav a {
+    margin-top: 0;
+    display: none;
+    width: 100%;
+    padding: 12px;
+    border: none;
+   
+  }
+
+  .topnav a.icon {
+    display: block;
+    align-self: flex-end;
+    /* padding: 12px; */
+  }
+
+  .topnav.responsive a {
+    display: block;
+  }
+
+}
+
+
+
+.heading {
+    height: 25vh;
+    width: 100%;
+    font-size: 45px;
+    font-weight: bold;
+    text-align: center;
+    margin: auto;
+    padding-top: 9vh;
+    border: 2px solid rgb(0, 98, 136);
+    background-color: rgb(13, 50, 77);
+    /* background-color: rgb(0, 98, 136); */
+    color: white;
+}
+
+
+
+
+
+
+
+

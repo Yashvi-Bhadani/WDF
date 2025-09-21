@@ -1,0 +1,5 @@
+[
+  { "name": "Alice", "roll": "101" ,"password":"Yashvi"},
+  { "name": "Bob", "roll": "102" },
+  { "name": "Charlie", "roll": "103" }
+]

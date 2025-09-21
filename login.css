@@ -1,0 +1,170 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #f5f7fa;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.form {
+    height: 80vh;
+    display: flex;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(60, 72, 88, 0.15);
+    width: 900px;
+    max-width: 95vw;
+    flex-direction: row;
+
+}
+/* for json file */
+#jsonOutput{
+   /* background-color: rgb(255, 252, 252); */
+   padding: 10px;
+  margin-top: 10px;
+  color: black;
+}
+
+
+/* external css: flickity.css */
+.side {
+    position: relative;
+    background-image: url("img/Signin.png");
+    background-size: cover;
+    background-position: center;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.side>p {
+    margin-top: 50px;
+    font-size: 20px;
+}
+.side p a {
+   
+  color:rgb(134, 227, 250);
+}
+
+.carousel {
+    width: 100%;
+    margin-top: 100px;
+}
+
+.carousel-cell {
+    width: 100%;
+    height: 250px;
+    margin-right: 20px;
+
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+}
+
+.carousel-cell img {
+    background-color: #f9fdff;
+    border-radius: 50%;
+}
+
+.carousel-cell p {
+    padding: 60px;
+    color: #fff;
+    font-size: 18px;
+    text-align: center;
+}
+
+.content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #fff;
+    flex: 1;
+    padding: 30px 40px;
+    justify-content: center;
+    font-size: 1.1rem;
+}
+
+.content a {
+    margin: 30px 0;
+    text-decoration: none;
+
+}
+
+form {
+    width: 100%;
+}
+
+
+
+input[type="email"],
+input[type="password"],
+select {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 30px;
+    border: 1.5px solid rgb(224, 231, 239);
+    border-radius: 8px;
+    background-color: rgb(248, 250, 252);
+    font-size: 1rem;
+    transition: border 0.2s;
+}
+
+input:focus,
+select:focus {
+    border-color: #6366f1;
+    outline: none;
+    background: #fff;
+}
+
+
+
+.btn {
+    width: 100%;
+    padding: 14px 0;
+    background-color: #2D82B7;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.08);
+    margin-top: 20px;
+}
+
+.btn:hover {
+    background-color: #2978A0;
+    box-shadow: 0 4px 16px rgba(99, 102, 241, 0.15);
+}
+
+@media (max-width: 700px) {
+    .form {
+        flex-direction: column;
+        width: 98vw;
+    }
+
+    .side {
+        width: 100%;
+        min-height: 120px;
+        border-radius: 16px 16px 0 0;
+        font-size: 1.1rem;
+    }
+
+    .content {
+        padding: 32px 16px;
+    }
+}

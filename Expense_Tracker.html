@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expence Tracker</title>
+      <link rel="stylesheet" href="navBar.css">
+    <link rel="stylesheet" href="Expense_Tracker.css">
+</head>
+
+<body>
+    <div >
+        <h1 class="heading">Expence Tracker</h1>
+           </div>
+           <div id="navbar-placeholder"></div>
+
+        <div class="intro">
+            <p>Keeping track of your spending helps you avoid overspending and save smarter.
+                <br> This simple tool lets
+                you record your daily expenses and see how much you spend over time.
+            </p>
+        </div>
+ 
+   
+    <div class="form">
+        <div class="head">
+            <!-- <h1>Expense tracker form </h1> -->
+<img src="img/Gemini_Generated_Image_y61heay61heay61h.png" width="450" height="700" alt="">
+           
+        </div>
+        <form id="expenceForm" action="">
+            <p class="info">Enter Your Daily Expence Here</p>
+             <h3>Please fill Required fields given by *</h3>
+            <p> Enter Date*: <input type="date" name="date" required></p>
+            <p>Item Name*: <input type="name" name="Item Name" id="Item Name" required placeholder="Snacks"> </p>
+            <p>Amount*: <input type="number" name="money" id="money" required placeholder="$100"></p>
+            <p>Category*: <select type="category" name="category" id="category">
+                    <option value="">---Select---</option>
+                    <option value="Food">Food & Drinks</option>
+                    <option value="Travel">Transport & Travel</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Education">Education</option>
+                    <option value="Entertaiment">Entertaiment</option>
+                    <option value="Health">Entertaiment & Fitness</option>
+                    <option value="Mobile">Mobile & internet</option>
+                    <option value="Saving">Saving & Investments</option>
+                    <option value="Other">Other Miscellaneous</option>
+                    <option value="Bills">Bills & Utilities(Electricity, rent ,etc)</option>
+                </select></p>
+            <button type="Submit">Submit</button>
+
+        </form>
+    </div>
+    <div class="table"></div>
+    <div class="tExpense"> Todays Total Expense is: </div>
+    <div class="smartTips">
+        <h1 class="Tips"> Smart Tips for Tracking Expenses
+        </h1>
+<div class="mainBox">
+        <div class="tipsBox">
+           <p class="tips-text-head" >Master Your Spending</p>
+           <p class="tips-text"> One of the best smart money moves is to decide to master your money instead of letting your money master you. Tracking your daily or monthly spending allows you to take control of your finances and inject financial autonomy into your life.</p>
+        </div>
+        <div class="tipsBox">
+           <p class="tips-text-head" > Retiring Early</p>
+           <p class="tips-text"> No one wants to work forever. With an acute understanding of where your money is going, you can start saving for an early retirement. This retirement savings strategy can help you travel more, change careers, and let you live the life you want.</p>
+       </div>
+        <div class="tipsBox">
+        <p class="tips-text-head">  ONE RULE FOR CONTROL SPENDING MONEY </p>
+      <div class="tipSubBox"><p>    Money Spent <= Money Earned </p></div>
+        </div>
+        <div class="tipsBox">
+           <p class="tips-text-head"> Start early</p>
+           <p class="tips-text">
+Any good financial investor knows the value of compounding. Start saving and investing early, and it will cultivate a sense of order, discipline, and forethought while also snowballing your small investments into a significant sum.</p>
+        </div>
+        </div>
+      
+    </div>
+    <!-- use API for the funfacts -->
+          <script src="nav2.js"></script>
+
+</body>
+
+</html>

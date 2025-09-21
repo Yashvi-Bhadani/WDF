@@ -1,0 +1,246 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    box-sizing: border-box;
+}
+
+
+ .head {
+    height: 26vh;
+    width: 100%;
+    font-size: 30px;
+    font-weight: bold;
+    text-align: center;
+    margin: auto;
+    padding-top: 6vh;
+    border: 2px solid rgb(0, 98, 136);
+    background-color: rgb(13, 50, 77);
+    /* background-color: rgb(0, 98, 136); */
+    color: white;
+}
+
+
+.smallH {
+    font-size: 19px;
+}
+
+
+div ul {
+    display: flex;
+    height: 100%;
+    flex-direction: row;
+    justify-content: center;
+}
+
+div a {
+    text-decoration: none;
+    color: white;
+    text-align: center;
+}
+
+.nav a {
+    width: 100%;
+    text-align: center;
+    padding-top: 30px;
+    /* padding: 30px 0 20px 20px; */
+    border: 2px solid black;
+    height: 80px;
+
+}
+
+.nav {
+
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    position: sticky;
+    background-color: black;
+}
+
+nav a:hover {
+    background-color: brown;
+
+}
+
+.theme {
+
+    padding-top: 70px;
+    text-align: center;
+    height: 230px;
+    width: 100%;
+    /* background-color: rgb(134, 206, 214); */
+    /* background-color: rgb(173, 175, 175); */
+    background-color: rgb(179, 201, 201);
+
+
+}
+
+.text {
+    font-size: 50px;
+
+}
+
+.smallText {
+    font-size: 25px;
+}
+
+.content {
+    width: 75%;
+    margin: 50px auto;
+    font-size: 20px;
+    line-height: 2.0;
+    word-spacing: 1px;
+    display: grid;
+}
+
+.funFact {
+    height: 42vh;
+    /* background-color: #568EA3; */
+    background-color: rgb(134, 206, 214);
+    width: 100%;
+    margin: 50px auto;
+    /* border: 2px solid black; */
+    border-radius: 10px;
+    text-align: center;
+    padding-top: 20px;
+    box-shadow: #929394 6px 3px 6px 3px;
+}
+
+.headText {
+    font-size: 26px;
+    font-weight: bolder;
+}
+
+
+.listing {
+    margin: 60px;
+    padding: 0;
+}
+
+.carousel {
+    width: 100%;
+    padding-top: 30px;
+
+}
+
+.carousel-cell {
+    width: 100%;
+    color: black;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    margin-left: 30px;
+    margin-bottom: 30px;
+
+}
+
+.carousel-cell p {
+    height: 30vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 60px;
+    text-align: center;
+    box-shadow: rgb(38, 57, 77) 0px 20px 30px -10px;
+    background-color: #115478;
+    color: white;
+    border-radius: 10px;
+}
+
+.myths-container {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.myths-container h3 {
+
+    text-align: center;
+}
+
+.myths {
+    box-shadow: 6px 6px 4px 5px rgba(0, 0, 0, 0.1);
+    border-radius: 30px;
+    margin: 30px 0;
+    padding: 30px;
+    background-color: #E3E3E3;
+}
+.footer {
+    display: flex;
+    background-color: black;
+    color: white;
+    justify-content: center;
+}
+
+.footer a{
+    text-align: center;
+    width: 200px;
+    height: 100%;
+    padding: 20px;
+    font-size: 20px;
+    text-decoration: none;
+    color: white;
+
+}
+
+.footer a:hover{
+    background-color: brown;
+
+}
+
+
+
+@media (max-width: 900px) {
+    
+
+
+    .heading {
+        font-size: 20px;
+        height: auto;
+        padding-top: 20px;
+        padding-bottom: 20px;
+    }
+    .theme {
+        font-size: 18px;
+        height: 20vh;
+        padding-top: 30px;
+    }
+    .text {
+        font-size: 32px;
+    }
+    .smallText {
+        font-size: 16px;
+    }
+    .content {
+        width: 98%;
+        font-size: 16px;
+        margin: 20px auto;
+    }
+    .funFact {
+        font-size: 16px;
+        height: auto;
+        padding: 10px;
+    }
+    .carousel-cell p {
+        padding: 20px 10px;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 20vh;
+    }
+    .myths {
+        padding: 15px;
+        font-size: 15px;
+    }
+    .footer a {
+        font-size: 16px;
+        padding: 10px;
+        width: 100px;
+    }
+
+}

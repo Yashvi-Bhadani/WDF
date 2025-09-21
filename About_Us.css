@@ -1,0 +1,159 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+   background-color: #fafbfb;
+    color: #333;
+    /* padding: 20px; */
+    line-height: 1.7;
+}
+
+.heading {
+    padding-top: 30px;
+    height: 100px;
+     background: linear-gradient(135deg, #f9f9f9, #e0f7fa);
+}
+
+/* Header */
+.heading h3 {
+    text-align: center;
+    font-size: 2rem;
+    color: #004080;
+    margin-bottom: 30px;
+    animation: fadeIn 1s ease-in;
+}
+
+.About {
+    max-width: 98%;
+    margin: 20px auto;
+    background-color: #ffffff;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    padding: 25px 30px;
+}
+
+/* Section Containers */
+
+.mission,
+.make_learn {
+    max-width: 800px;
+    margin: 40px auto;
+ background: linear-gradient(135deg, #f9f9f9, #e0f7fa);
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    padding: 25px 30px;
+    border-top: #0097a7 5px solid;
+    border-right: #0097a7 1px solid;
+    transition: transform 0.3s ease;
+}
+
+
+.mission:hover,
+.make_learn:hover, .info:hover {
+    transform: scale(1.02);
+}
+
+
+h2 {
+    color: #006064;
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+
+.make_learn>p {
+    padding-left: 20px;
+    position: relative;
+}
+
+
+.make_learn p::before {
+    content: "✔";
+    position: absolute;
+    left: 0;
+    color: #0097a7;
+}
+
+
+.meetOurTeam h2 {
+    margin-top: 40px;
+    text-align: center;
+}
+
+.box {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    flex-direction: row;
+    margin: 50px;
+   
+}
+
+.info {
+     background: linear-gradient(135deg, #f9f9f9, #dff2f5);
+     background-color: rgb(251, 252, 252);
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    height: 200px;
+    box-shadow: px 6px 4px 5px rgba(0, 0, 0, 0.1);
+    width: 40%;
+    border-radius: 18px;
+    border-left: 10px solid #093A3E;
+    border-top: 1px solid #093A3E;
+    transition: transform 0.3s ease;
+    
+}
+
+.resignation,
+.skill {
+     display: flex;
+     flex-direction: column;
+    margin-left: 15px;
+    font-size: 0.95rem;
+    color: #555;
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .heading h3 {
+        font-size: 1.5rem;
+    }
+
+    .About,
+    .mission,
+    .make_learn,
+    .meetOurTeam,
+    .info {
+
+        padding: 20px;
+        margin: 15px;
+    }
+
+    h2 {
+        font-size: 1.2rem;
+    }
+}

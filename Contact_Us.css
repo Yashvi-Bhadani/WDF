@@ -1,0 +1,163 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+
+    width: 100%;
+    min-height: 100vh;
+    color: white;
+    background-color: #f2f0f0;
+}
+
+.heading {
+    text-align: center;
+    padding: 40px 0 20px 0;
+    background-color: rgb(13, 50, 77);
+    height: 20vh;
+}
+
+.heading h1 {
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+    color: #fff;
+    margin: 0;
+}
+
+.contactInfo,
+.Services,
+.contactUsForm {
+    background: #fff;
+    margin: 30px auto;
+    padding: 30px 40px;
+    border-radius: 16px;
+    max-width: 700px;
+    box-shadow: 0 4px 24px rgba(30, 58, 92, 0.10);
+}
+
+.contactInfo h3,
+.contactUsForm h3,
+.Services h3 {
+    color: rgb(59, 114, 153);
+    margin-bottom: 18px;
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+.contactInfo .info,
+.contactInfo .contact {
+    font-weight: bold;
+    color: rgb(59, 114, 153);
+    margin-bottom: 2px;
+}
+
+.contactInfo p {
+    margin: 0 0 10px 0;
+    color: #22223b;
+}
+
+.contactUsForm form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.contactUsForm textarea {
+    width: 90%;
+    max-width: 500px;
+    min-width: 200px;
+    border-radius: 8px;
+    border: 1.5px solid #d1d5db;
+    padding: 12px;
+    margin-bottom: 18px;
+    font-size: 1rem;
+    background-color: #f8fafc;
+    color: #22223b;
+    /* resize: vertical; */
+    transition: border 0.2s;
+}
+
+.contactUsForm textarea:focus, input:focus {
+    border-color: rgb(59, 114, 153);
+    outline: none;
+    background: #fff;
+}
+
+input {
+    background-color: #f8fafc;
+    color: #22223b;
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding-left: 10px;
+    margin: 10px;
+    width: 90%;
+    max-width: 500px;
+    min-width: 200px;
+    height: 40px;
+    border-radius: 8px;
+    border: 1.5px solid #d1d5db;
+    transition: border 0.2s;
+}
+#jsonOutput{
+   /* background-color: rgb(255, 252, 252); */
+   padding: 10px;
+  margin-top: 10px;
+  color: black;
+}
+
+.btn {
+    background-color: rgb(13, 50, 77);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 32px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.2s, box-shadow 0.2s;
+    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.08);
+}
+
+.btn:hover {
+    background-color: #1e3a5c;
+    box-shadow: 0 4px 16px rgba(99, 102, 241, 0.15);
+}
+
+.Services .serv {
+    background: #f4f8fb;
+    color: rgb(28, 95, 143);
+    padding: 12px 0;
+    margin: 10px 0;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 1.1rem;
+    box-shadow: 0 2px 8px rgba(30, 58, 92, 0.08);
+    border: 1px solid #e0e7ef;
+}
+
+.Services .serv:hover { 
+    background-color: rgb(59, 114, 153);
+    color: #fff;
+}
+
+@media (max-width: 700px) {
+
+    .contactInfo,
+    .contactUsForm,
+    .Services {
+        padding: 18px 8px;
+        max-width: 98vw;
+    }
+
+    .heading h1 {
+        font-size: 1.5rem;
+    }
+
+    .contactUsForm textarea {
+        font-size: 0.95rem;
+        padding: 8px;
+    }
+}
