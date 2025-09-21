@@ -35,7 +35,7 @@
                 $File='SignupData.txt';
                 if(file_put_contents($File,$dataline,FILE_APPEND | LOCK_EX)!== false){
                     echo "Data recorded successfully<br>";
-                    echo "<a href='Login.html'>Click here to Login</a>";
+                    // echo <a href='Login.html'>Click here to Login</a>;
                 }
                 else{
                     echo "There is some error";
@@ -48,10 +48,7 @@
 
 ?>
 
-
-
-
-            <form action="signUp.php" method="post">
+            <form action="Login.html" method="post">
                 <!-- <h2>Sign up</h2> -->
                 <h4>Please fill Required fields given by *</h4>
                 <p>Full Name</p>

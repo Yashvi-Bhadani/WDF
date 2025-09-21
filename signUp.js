@@ -5,7 +5,7 @@ const password2=document.querySelector('#password2');
 const mobileNo=document.querySelector('#MobileNo');
 let isEqual=document.querySelector('.isEqual');
 const form=document.querySelector('form');
-
+console.log("heloooooooooooooooooooooooooooooooooooooo");
  const passStrength=(pass)=>{
    const length=pass.length;
     console.log(length)
@@ -59,52 +59,15 @@ password.addEventListener('input',()=>{
  password2.addEventListener('input', validPass);
 
 
- form.addEventListener('submit', async (e) => {
+ form.addEventListener('submit', (e) => {
     let valid = true;
     if (!checkPass()) valid = false;
     if (!validMobileNo()) valid = false;
     if (!valid) {
         e.preventDefault();
-        return;
     }
+})
 
-    // Prevent default to show JSON and redirect manually
-    e.preventDefault();
 
-    // Show JSON (display in a dedicated div, not inside the form)
-    await fetchJsonData();
-
-    // Redirect after a short delay
-    setTimeout(() => {
-        window.location.href = "Login.html";
-    },50000);
-});
-
-// Update fetchJsonData to display JSON in a visible div
-function fetchJsonData() {
-    return new Promise((resolve, reject) => {
-        setTimeout(() => {
-            const NameInput = Name.value;
-            const EmailInput = Email.value;
-            const mobileNoInput = mobileNo.value;
-            let userData = {
-                Name: NameInput,
-                Email: EmailInput,
-                Mobile_Number: mobileNoInput
-            };
-            // Display JSON in a dedicated div
-
-              let  div = document.createElement('div');
-                div.id = 'jsonOutput';
-                div.style.background = '#f4f4f4';
-                div.style.padding = '10px';
-                div.style.marginTop = '10px';
-                form.parentNode.appendChild(div);
-            
-            div.innerHTML = "<pre>" + JSON.stringify(userData, NULL, 2) + "</pre>";
-            resolve("success");
-        }, 100);
-    });
-}
 
 
