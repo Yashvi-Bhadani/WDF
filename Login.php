@@ -1,3 +1,48 @@
+<?php
+session_start();
+require_once 'db_connect.php';
+
+$error = "";
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $email    = trim($_POST['email']);
+    $password = $_POST['password'];
+
+    $stmt = $conn->prepare("SELECT id, fullname, password FROM users WHERE email=?");
+    $stmt->bind_param("s", $email);
+    $stmt->execute();
+    $result = $stmt->get_result();
+
+    if ($result->num_rows === 1) {
+        $row = $result->fetch_assoc();
+        if (password_verify($password, $row['password'])) {
+
+            // ---- Start PHP session ----
+            $_SESSION['user_id']  = $row['id'];
+            $_SESSION['fullname'] = $row['fullname'];
+            $_SESSION['login_time'] = date("Y-m-d H:i:s");
+
+            // ---- Insert into user_sessions ----
+            $insert = $conn->prepare(
+                "INSERT INTO user_sessions (user_id, login_time) VALUES (?, ?)"
+            );
+            $insert->bind_param("is", $row['id'], $_SESSION['login_time']);
+            $insert->execute();
+
+            // Save this session row’s ID so we can update later
+            $_SESSION['session_row_id'] = $conn->insert_id;
+
+            header("Location: dashboard.php");
+            exit;
+        }
+    }
+    $error = "Invalid email or password.";
+}
+?>
+<!-- your existing HTML form stays same -->
+
+
+
 <!DOCTYPE html>
 <html lang="en">
 

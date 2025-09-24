@@ -5,7 +5,6 @@ const password2=document.querySelector('#password2');
 const mobileNo=document.querySelector('#MobileNo');
 let isEqual=document.querySelector('.isEqual');
 const form=document.querySelector('form');
-console.log("heloooooooooooooooooooooooooooooooooooooo");
  const passStrength=(pass)=>{
    const length=pass.length;
     console.log(length)

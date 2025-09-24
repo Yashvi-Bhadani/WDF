@@ -9,18 +9,18 @@ form.addEventListener('submit',(e)=>{
 })
 
 
-function fetchJsonData(){
-    email=Email.value;
-    pass=password.value;
-    let userData={
-        Email:email,
-        Password:pass
-    }
-    let div= document.createElement('div');
+// function fetchJsonData(){
+//     email=Email.value;
+//     pass=password.value;
+//     let userData={
+//         Email:email,
+//         Password:pass
+//     }
+//     let div= document.createElement('div');
       
-   div.id='jsonOutput';
-   form.appendChild(div)
-//    form.parentNode.appendChild(div);
-   div.innerHTML="<pre>"+JSON.stringify(userData,null,2)+"</pre>"
+//    div.id='jsonOutput';
+//    form.appendChild(div)
+// //    form.parentNode.appendChild(div);
+//    div.innerHTML="<pre>"+JSON.stringify(userData,null,2)+"</pre>"
  
-}
+// }

@@ -1,3 +1,57 @@
+<?php
+// ===== Database Connection =====
+$servername = "localhost";
+$username   = "root";     // default XAMPP user
+$password   = "";         // default XAMPP password is blank
+$dbname     = "adminpanel";
+
+$conn = new mysqli($servername, $username, $password, $dbname);
+
+// Check connection
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}
+
+// ===== Check if form is submitted =====
+if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['form_submitted'])) {
+
+    // Collect & sanitize input
+    $name     = trim($_POST['Name']);
+    $email    = trim($_POST['mail']);
+    $pass1    = $_POST['password'];
+    $pass2    = $_POST['password2'];
+    $mobile   = trim($_POST['MobileNO']);
+    $type     = $_POST['type'];
+
+    // Validation
+    if ($pass1 !== $pass2) {
+        die("Passwords do not match!");
+    }
+
+    // Hash password for security
+    $hashedPassword = password_hash($pass1, PASSWORD_BCRYPT);
+
+    // Prepare & execute SQL safely
+    $stmt = $conn->prepare(
+        "INSERT INTO users (fullname, email, password, mobile, user_type)
+         VALUES (?, ?, ?, ?, ?)"
+    );
+    $stmt->bind_param("sssis", $name, $email, $hashedPassword, $mobile, $type);
+
+    if ($stmt->execute()) {
+         header("Location: login.php");
+       
+    } else{
+         echo "Error: " . $stmt->error;
+       
+    }
+    $stmt->close();
+}
+$conn->close();
+?>
+
+
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -14,41 +68,9 @@
     <div class="form">
         <div class="content">
             <!-- use method=post when backend attached -->
-               <?php
-              echo "<pre>Request Method: ".htmlspecialchars($_SERVER['REQUEST_METHOD'])."</pre>";
-              echo "<pre>POST Data: ".print_r($_POST, true)."</pre>";
-              if($_SERVER['REQUEST_METHOD']=='POST'){
-                $name=$_POST['Name'];
-                $pass=$_POST['password'];
-                $email=filter_var($_POST['mail'],FILTER_SANITIZE_EMAIL);
-                $mobileNo=$_POST['MobileNO'];
-                $type=$_POST['type'];
+             
 
-
-                if(!$email){
-                    die("Email is invalid");
-                }
-                //line for text
-
-                $dataline="Name: ".$name.", Email: ".$email.", Password: ".$pass.", Mobile Number: ".$mobileNo.", Login as: ".$type."\n";
-            //create file
-                $File='SignupData.txt';
-                if(file_put_contents($File,$dataline,FILE_APPEND | LOCK_EX)!== false){
-                    echo "Data recorded successfully<br>";
-                    // echo <a href='Login.html'>Click here to Login</a>;
-                }
-                else{
-                    echo "There is some error";
-                }
-
-              }
-              else{
-                echo "server not started";
-              }
-
-?>
-
-            <form action="Login.html" method="post">
+            <form action="signUp.php" method="post">
                 <!-- <h2>Sign up</h2> -->
                 <h4>Please fill Required fields given by *</h4>
                 <p>Full Name</p>
