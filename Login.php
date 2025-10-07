@@ -9,7 +9,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $password = $_POST['password'];
 
     // Check if email exists
-    $stmt = $conn->prepare("SELECT id, fullname, password, user_type FROM users WHERE email = ?");
+    $stmt = $conn->prepare("SELECT id, fullname, password, user_type, email FROM users WHERE email = ?");
     $stmt->bind_param("s", $email);
     $stmt->execute();
     $result = $stmt->get_result();
@@ -20,23 +20,22 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             // Correct password → start session
             $_SESSION['user_id'] = $row['id'];
             $_SESSION['fullname'] = $row['fullname'];
-            $_SESSION['user_type'] = $row['user_type']; // Store user type in session
+            $_SESSION['user_type'] = $row['user_type'];
+            $_SESSION['email'] = $row['email']; // Store the user's email
 
-            // --- FIX: Insert into user_sessions table with email ---
+            // Insert into user_sessions table with email
             $stmt_session = $conn->prepare("INSERT INTO user_sessions (user_email, login_time) VALUES (?, NOW())");
             $stmt_session->bind_param("s", $email);
             $stmt_session->execute();
             $stmt_session->close();
-            // --- END FIX ---
 
-            // --- FIX: Conditional redirection based on user type ---
+            // Conditional redirection based on user type
             if ($row['user_type'] === 'Admin') {
                 header("Location: admin/admin_dashboard.php");
             } else {
                 header("Location: home.html");
             }
             exit;
-            // --- END FIX ---
         } else {
             // Incorrect password
             $error = "Incorrect password!";
@@ -48,7 +47,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $stmt->close();
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>

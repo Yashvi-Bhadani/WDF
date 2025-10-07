@@ -120,7 +120,7 @@ $conn->close();
                     <p>Don't work for Money <br> make money work for you</p>
                 </div>
             </div>
-            <p>Already have an account? <a href="Login.html">Sign in</a></p>
+            <p>Already have an account? <a href="Login.php">Sign in</a></p>
         </div>
         
     </div>
