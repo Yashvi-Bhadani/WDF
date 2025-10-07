@@ -5,11 +5,11 @@ require_once 'db_connect.php';
 $error = "";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    $email    = trim($_POST['email']);
+    $email = trim($_POST['email']);
     $password = $_POST['password'];
 
     // Check if email exists
-    $stmt = $conn->prepare("SELECT id, fullname, password FROM users WHERE email = ?");
+    $stmt = $conn->prepare("SELECT id, fullname, password, user_type FROM users WHERE email = ?");
     $stmt->bind_param("s", $email);
     $stmt->execute();
     $result = $stmt->get_result();
@@ -18,9 +18,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $row = $result->fetch_assoc();
         if (password_verify($password, $row['password'])) {
             // Correct password → start session
-            $_SESSION['user_id']    = $row['id'];
-            $_SESSION['fullname']   = $row['fullname'];
-            
+            $_SESSION['user_id'] = $row['id'];
+            $_SESSION['fullname'] = $row['fullname'];
+            $_SESSION['user_type'] = $row['user_type']; // Store user type in session
+
             // --- FIX: Insert into user_sessions table with email ---
             $stmt_session = $conn->prepare("INSERT INTO user_sessions (user_email, login_time) VALUES (?, NOW())");
             $stmt_session->bind_param("s", $email);
@@ -28,9 +29,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $stmt_session->close();
             // --- END FIX ---
 
-            // Redirect to home.html
-            header("Location: home.html");
+            // --- FIX: Conditional redirection based on user type ---
+            if ($row['user_type'] === 'Admin') {
+                header("Location: admin/admin_dashboard.php");
+            } else {
+                header("Location: home.html");
+            }
             exit;
+            // --- END FIX ---
         } else {
             // Incorrect password
             $error = "Incorrect password!";
@@ -58,10 +64,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             <div class="carousel" id="carousel">
                 <div class="carousel-cell"><img src="register.svg" width="130" height="130" alt=""></div>
                 <div class="carousel-cell">
-                    <p>The number one problem in today's generation and economy is the lack of <b>financial
-                            literacy.</b>
-                        <br> -Alan Greenspan
-                    </p>
+                    <p>The number one problem in today's generation and economy is the lack of <b>financial literacy.</b><br> -Alan Greenspan</p>
                 </div>
                 <div class="carousel-cell"><img src="registration2.svg" width="130" height="130" alt=""></div>
                 <div class="carousel-cell">
@@ -72,7 +75,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     <p>Don't work for Money <br> make money work for you</p>
                 </div>
             </div>
-            <p>Don't have an account? <a href="signUp.html">Sign up</a></p>
+            <p>Don't have an account? <a href="signUp.php">Sign up</a></p>
         </div>
         <div class="content">
             <form action="Login.php" id="form" method="post">
