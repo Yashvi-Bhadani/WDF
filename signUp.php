@@ -1,9 +1,9 @@
 <?php
 // ===== Database Connection =====
-$servername = "localhost";
-$username   = "root";     // default XAMPP user
-$password   = "";         // default XAMPP password is blank
-$dbname     = "adminpanel";
+$servername = "sql204.infinityfree.com";
+$username   = "if0_40114674";
+$password   = "RtgYkVHPToWEBRd";
+$dbname     = "if0_40114674_adminpanel";
 
 $conn = new mysqli($servername, $username, $password, $dbname);
 
@@ -39,7 +39,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['form_submitted'])) {
     $stmt->bind_param("sssis", $name, $email, $hashedPassword, $mobile, $type);
 
     if ($stmt->execute()) {
-         header("Location: login.php");
+         header("Location: Login.php");
        
     } else{
          echo "Error: " . $stmt->error;

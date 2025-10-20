@@ -33,7 +33,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             if ($row['user_type'] === 'Admin') {
                 header("Location: admin/admin_dashboard.php");
             } else {
-                header("Location: home.html");
+                header("Location: Home.html");
             }
             exit;
         } else {
