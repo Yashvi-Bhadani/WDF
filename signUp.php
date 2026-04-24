@@ -16,40 +16,57 @@ if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }
 
+// Disable mysqli exceptions so duplicate entry doesn't cause a fatal error
+mysqli_report(MYSQLI_REPORT_OFF);
+
+$error = "";
+
 // ===== Check if form is submitted =====
 if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['form_submitted'])) {
 
     // Collect & sanitize input
-    $name     = trim($_POST['Name']);
-    $email    = trim($_POST['mail']);
-    $pass1    = $_POST['password'];
-    $pass2    = $_POST['password2'];
-    $mobile   = trim($_POST['MobileNO']);
-    $type     = $_POST['type'];
+    $name   = trim($_POST['Name']);
+    $email  = trim($_POST['mail']);
+    $pass1  = $_POST['password'];
+    $pass2  = $_POST['password2'];
+    $mobile = trim($_POST['MobileNO']);
+    $type   = $_POST['type'];
 
-    // Validation
+    // Validate passwords match
     if ($pass1 !== $pass2) {
-        die("Passwords do not match!");
+        $error = "Passwords do not match!";
+    } else {
+        // Check if email already exists before attempting insert
+        $check = $conn->prepare("SELECT id FROM users WHERE email = ?");
+        $check->bind_param("s", $email);
+        $check->execute();
+        $check->store_result();
+
+        if ($check->num_rows > 0) {
+            // Email already registered — show friendly message instead of fatal error
+            $error = "An account with this email already exists. Please sign in instead.";
+        } else {
+            // Safe to insert — hash password and create account
+            $hashedPassword = password_hash($pass1, PASSWORD_BCRYPT);
+
+            $stmt = $conn->prepare(
+                "INSERT INTO users (fullname, email, password, mobile, user_type) VALUES (?, ?, ?, ?, ?)"
+            );
+            $stmt->bind_param("sssis", $name, $email, $hashedPassword, $mobile, $type);
+
+            if ($stmt->execute()) {
+                $stmt->close();
+                $check->close();
+                $conn->close();
+                header("Location: Login.php");
+                exit;
+            } else {
+                $error = "Registration failed. Please try again.";
+            }
+            $stmt->close();
+        }
+        $check->close();
     }
-
-    // Hash password for security
-    $hashedPassword = password_hash($pass1, PASSWORD_BCRYPT);
-
-    // Prepare & execute SQL safely
-    $stmt = $conn->prepare(
-        "INSERT INTO users (fullname, email, password, mobile, user_type)
-         VALUES (?, ?, ?, ?, ?)"
-    );
-    $stmt->bind_param("sssis", $name, $email, $hashedPassword, $mobile, $type);
-
-    if ($stmt->execute()) {
-         header("Location: Login.php");
-       
-    } else{
-         echo "Error: " . $stmt->error;
-       
-    }
-    $stmt->close();
 }
 $conn->close();
 ?>
@@ -75,7 +92,12 @@ $conn->close();
              
 
             <form action="signUp.php" method="post">
-                <!-- <h2>Sign up</h2> -->
+                <!-- Show error message if email already exists or any validation fails -->
+                <?php if (!empty($error)): ?>
+                    <p style="color:#721c24; background:#f8d7da; border:1px solid #f5c6cb; border-radius:6px; padding:10px 14px; font-size:14px; margin-bottom:10px;">
+                        <?php echo htmlspecialchars($error); ?>
+                    </p>
+                <?php endif; ?>
                 <h4>Please fill Required fields given by *</h4>
                 <p>Full Name</p>
                 <input type="name" name="Name" id="Name" placeholder="First Middel Last" required>
