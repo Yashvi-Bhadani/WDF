@@ -135,43 +135,11 @@ WDF/
 └── logout.php                  # Logout handler
 ```
 
----
 
-## 🛠️ Key Technologies
 
-- **Frontend:** HTML5, CSS3, JavaScript (ES6+)
-- **Backend:** PHP 7.4+
-- **Database:** MySQL
-- **Charts:** Chart.js
-- **UI Components:** Flickity (carousel)
 
----
 
-## 🐛 Troubleshooting
 
-### "Connection failed" error
-- Verify MySQL is running in XAMPP
-- Check `admin/db_connect.php` credentials
-- Ensure database `adminpanel` exists
-
-### "File not found" errors
-- Confirm all files are in `C:\xampp\htdocs\WDF\`
-- Check file name case sensitivity (especially on Linux)
-
-### Expense tracker not loading data
-- Open browser console (F12) for errors
-- Verify `add_expense.php` and `get_expenses.php` return JSON
-- Check if user is logged in (session active)
-
----
-
-## 📝 Notes
-
-- **Case Sensitivity:** File names use mixed case (e.g., `Login.php`, `Expense_Tracker.html`). On Linux servers, ensure exact case matches.
-- **Security:** Never commit `admin/db_connect.php` with real credentials. Use the `.gitignore` provided.
-- **Sessions:** User sessions are tracked in the `user_sessions` table. Logout properly to avoid "already signed in" errors.
-
----
 
 ## 👥 Contributors
 
