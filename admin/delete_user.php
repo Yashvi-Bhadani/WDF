@@ -4,7 +4,7 @@ require_once 'db_connect.php';
 
 // Check if the user is an admin
 if (!isset($_SESSION['user_id']) || $_SESSION['user_type'] !== 'Admin') {
-    header("Location: login.php");
+    header("Location: ../Login.php"); // Fixed: was login.php (wrong case — breaks on Linux)
     exit;
 }
 

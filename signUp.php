@@ -1,9 +1,13 @@
 <?php
 // ===== Database Connection =====
-$servername = "sql204.infinityfree.com";
-$username   = "if0_40114674";
-$password   = "RtgYkVHPToWEBRd";
-$dbname     = "if0_40114674_adminpanel";
+$servername = "localhost";
+$username   = "root";
+$password   = "";
+$dbname     = "adminpanel";
+// $servername = "sql204.infinityfree.com";
+// $username   = "if0_40114674";
+// $password   = "RtgYkVHPToWEBRd";
+// $dbname     = "if0_40114674_adminpanel";
 
 $conn = new mysqli($servername, $username, $password, $dbname);
 

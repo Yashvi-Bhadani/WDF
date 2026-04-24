@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once 'db_connect.php';
+require_once 'admin/db_connect.php'; // Fixed: was pointing to broken remote db_connect.php
 
 if (isset($_SESSION['user_id']) && isset($_SESSION['fullname'])) {
     // Get the user's email to update the session record

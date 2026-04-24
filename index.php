@@ -313,16 +313,17 @@
                         It just shows you where that money is going and allows you to make decisions about changing your
                         spending habits.
                     </p>
+                   
+            </div>
                 </div>
             </div>
         </div>
-
-
-        <div class="footer">
+           <div class="footer">
             <a href="About_Us.html">About us</a>
             <a href="Contact_Us.html">Contact us</a>
             <a href="FAQ.html">FAQ</a>
-            </div>
+
+        
 
 
         <script src="nav2.js"></script>

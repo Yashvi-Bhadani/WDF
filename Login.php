@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once 'db_connect.php';
+require_once 'admin/db_connect.php';
 
 $error = "";
 
@@ -17,25 +17,42 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if ($result->num_rows === 1) {
         $row = $result->fetch_assoc();
         if (password_verify($password, $row['password'])) {
-            // Correct password → start session
-            $_SESSION['user_id'] = $row['id'];
-            $_SESSION['fullname'] = $row['fullname'];
-            $_SESSION['user_type'] = $row['user_type'];
-            $_SESSION['email'] = $row['email']; // Store the user's email
 
-            // Insert into user_sessions table with email
-            $stmt_session = $conn->prepare("INSERT INTO user_sessions (user_email, login_time) VALUES (?, NOW())");
-            $stmt_session->bind_param("s", $email);
-            $stmt_session->execute();
-            $stmt_session->close();
+            // [FIX - Auth Error] Check if user already has an active session
+            // Query user_sessions table to see if this email is already logged in
+            $stmt_check = $conn->prepare("SELECT id FROM user_sessions WHERE user_email = ? AND logout_time IS NULL");
+            $stmt_check->bind_param("s", $email);
+            $stmt_check->execute();
+            $session_result = $stmt_check->get_result();
 
-            // Conditional redirection based on user type
-            if ($row['user_type'] === 'Admin') {
-                header("Location: admin/admin_dashboard.php");
+            if ($session_result->num_rows > 0) {
+                // Active session exists — show friendly error message
+                $error = "This account is already signed in. Please log out from another device or try again later.";
+                $stmt_check->close();
             } else {
-                header("Location: Home.html");
+                // No active session — proceed with login
+                $stmt_check->close();
+
+                // Correct password → start session
+                $_SESSION['user_id'] = $row['id'];
+                $_SESSION['fullname'] = $row['fullname'];
+                $_SESSION['user_type'] = $row['user_type'];
+                $_SESSION['email'] = $row['email']; // Store the user's email
+
+                // Insert into user_sessions table with email
+                $stmt_session = $conn->prepare("INSERT INTO user_sessions (user_email, login_time) VALUES (?, NOW())");
+                $stmt_session->bind_param("s", $email);
+                $stmt_session->execute();
+                $stmt_session->close();
+
+                // Conditional redirection based on user type
+                if ($row['user_type'] === 'Admin') {
+                    header("Location: admin/admin_dashboard.php");
+                } else {
+                    header("Location: Home.html");
+                }
+                exit;
             }
-            exit;
         } else {
             // Incorrect password
             $error = "Incorrect password!";
@@ -78,7 +95,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <div class="content">
             <form action="Login.php" id="form" method="post">
                 <?php if (!empty($error)): ?>
-                    <p style="color: red;"><?php echo $error; ?></p>
+                    <!-- [FIX - Auth Error] Styled error box instead of raw red text -->
+                    <p style="color:#721c24; background:#f8d7da; border:1px solid #f5c6cb; border-radius:6px; padding:10px 14px; font-size:14px; margin-bottom:10px;">
+                        <?php echo htmlspecialchars($error); ?>
+                    </p>
                 <?php endif; ?>
                 <input type="email" placeholder="Email" name="email" id="mail" required>
                 <input type="password" placeholder="Password" id="password" name="password" required>

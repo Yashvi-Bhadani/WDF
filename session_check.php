@@ -14,13 +14,13 @@ if (isset($_SESSION['user_id']) && isset($_SESSION['last_activity'])) {
     if ($elapsed_time > $timeout_duration) {
         session_unset();
         session_destroy();
-        header("Location: ../login.php?timeout=1");
+        header("Location: ../Login.php?timeout=1"); // Fixed: was login.php (wrong case)
         exit;
     }
     
     $_SESSION['last_activity'] = time();
 } else {
-    header("Location: ../login.php");
+    header("Location: ../Login.php"); // Fixed: was login.php (wrong case)
     exit;
 }
 ?>

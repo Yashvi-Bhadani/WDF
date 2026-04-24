@@ -1,6 +1,8 @@
 <?php
 session_start();
-require_once 'db_connect.php';
+// FIX: Use localhost db_connect (admin/db_connect.php) — same fix as add_expense.php
+require_once 'admin/db_connect.php';
+header('Content-Type: application/json');
 
 // Check if user is logged in
 if (!isset($_SESSION['user_id'])) {

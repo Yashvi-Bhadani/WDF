@@ -1,0 +1,26 @@
+# ── Sensitive / local-only files ─────────────────────────────────────────────
+# db_connect.php contains real DB credentials — never commit the root one
+db_connect.php
+
+# ── Data files that should not be in version control ─────────────────────────
+SignupData.txt
+
+# ── Temporary / scratch files ─────────────────────────────────────────────────
+try.html
+try1.html
+try3.html
+tryjson.json
+3.html
+grid.html
+userpnel.html
+Home\ -\ Copy.php
+
+# ── OS generated files ────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Editor folders ────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.code-workspace

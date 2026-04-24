@@ -29,8 +29,7 @@
         <form id="expenseForm">
             <p class="info">Enter Your Daily Expense Here</p>
             <h3>Please fill Required fields given by *</h3>
-            <p>Your Monthly Budget*: <input type="number" name="budget" id="budget" placeholder="$500" required></p>
-            
+            <!-- [CHANGE 1] Removed Monthly Budget input field as per requirements -->
             <p>Enter Date*: <input type="date" name="date" id="date" required></p>
             <p>Item Name*: <input type="text" name="itemName" id="itemName" required placeholder="Snacks"> </p>
             <p>Amount*: <input type="number" name="amount" id="amount" required placeholder="$100"></p>
@@ -53,6 +52,21 @@
     
     <div class="table">
         <h2 class="text_of_expense">Your Expenses</h2>
+
+        <!-- Chart filter: mode selector + dynamic date/month picker -->
+        <div style="text-align:center; margin-bottom:15px; display:flex; justify-content:center; align-items:center; gap:12px; flex-wrap:wrap;">
+            <label for="chartMode" style="font-size:18px; font-weight:bold;">View Chart By:</label>
+            <!-- Mode selector: All / Daily / Monthly -->
+            <select id="chartMode" style="font-size:16px; padding:6px 12px; border-radius:6px;">
+                <option value="all" selected>All Expenses</option>
+                <option value="daily">Daily (by Date)</option>
+                <option value="monthly">Monthly (by Month)</option>
+            </select>
+            <!-- Dynamic picker: hidden by default, populated from real data -->
+            <select id="chartPicker" style="font-size:16px; padding:6px 12px; border-radius:6px; display:none;">
+            </select>
+        </div>
+
         <div class="chart-container">
             <canvas id="expenseChart"></canvas>
         </div>
