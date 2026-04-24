@@ -1,3 +1,11 @@
+<?php
+session_start();
+// Guard: only logged-in users can access the expense tracker
+if (!isset($_SESSION['user_id'])) {
+    header("Location: Login.php");
+    exit;
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 

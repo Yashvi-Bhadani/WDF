@@ -234,9 +234,9 @@ if (!isset($_SESSION['user_id'])) {
         </div>
 
         <div class="footer">
-            <a href="About_Us.html">About us</a>
-            <a href="Contact_Us.html">Contact us</a>
-            <a href="FAQ.html">FAQ</a>
+            <a href="About_Us.php">About us</a>
+            <a href="Contact_Us.php">Contact us</a>
+            <a href="FAQ.php">FAQ</a>
         </div>
 
         <script src="nav2.js"></script>
