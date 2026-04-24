@@ -2,6 +2,16 @@
 session_start();
 require_once 'admin/db_connect.php';
 
+// If user already has an active session, skip login and go straight to their page
+if (isset($_SESSION['user_id'])) {
+    if ($_SESSION['user_type'] === 'Admin') {
+        header("Location: admin/admin_dashboard.php");
+    } else {
+        header("Location: Home.php");
+    }
+    exit;
+}
+
 $error = "";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
@@ -18,41 +28,32 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $row = $result->fetch_assoc();
         if (password_verify($password, $row['password'])) {
 
-            // [FIX - Auth Error] Check if user already has an active session
-            // Query user_sessions table to see if this email is already logged in
-            $stmt_check = $conn->prepare("SELECT id FROM user_sessions WHERE user_email = ? AND logout_time IS NULL");
-            $stmt_check->bind_param("s", $email);
-            $stmt_check->execute();
-            $session_result = $stmt_check->get_result();
+                // Close any stale open sessions for this email (browser closed without logout)
+                // This prevents the "already signed in" block caused by orphaned session records
+                $stmt_close = $conn->prepare("UPDATE user_sessions SET logout_time = NOW() WHERE user_email = ? AND logout_time IS NULL");
+                $stmt_close->bind_param("s", $email);
+                $stmt_close->execute();
+                $stmt_close->close();
 
-            if ($session_result->num_rows > 0) {
-                // Active session exists — show friendly error message
-                $error = "This account is already signed in. Please log out from another device or try again later.";
-                $stmt_check->close();
-            } else {
-                // No active session — proceed with login
-                $stmt_check->close();
-
-                // Correct password → start session
-                $_SESSION['user_id'] = $row['id'];
-                $_SESSION['fullname'] = $row['fullname'];
+                // Start the new session
+                $_SESSION['user_id']   = $row['id'];
+                $_SESSION['fullname']  = $row['fullname'];
                 $_SESSION['user_type'] = $row['user_type'];
-                $_SESSION['email'] = $row['email']; // Store the user's email
+                $_SESSION['email']     = $row['email'];
 
-                // Insert into user_sessions table with email
+                // Record the new login
                 $stmt_session = $conn->prepare("INSERT INTO user_sessions (user_email, login_time) VALUES (?, NOW())");
                 $stmt_session->bind_param("s", $email);
                 $stmt_session->execute();
                 $stmt_session->close();
 
-                // Conditional redirection based on user type
+                // Redirect based on user type
                 if ($row['user_type'] === 'Admin') {
                     header("Location: admin/admin_dashboard.php");
                 } else {
-                    header("Location: Home.html");
+                    header("Location: Home.php");
                 }
                 exit;
-            }
         } else {
             // Incorrect password
             $error = "Incorrect password!";
